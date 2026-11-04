@@ -9,10 +9,12 @@
   },
   "scripts": {
     "newday": "bun helpers/newDay.ts",
-    "logday": "bun helpers/logDay.ts"
+    "logday": "bun helpers/logDay.ts",
+    "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
     "@types/node": "^24.10.1",
-    "bun-types": "^1.3.3"
+    "bun-types": "^1.3.3",
+    "typescript": "5.9.3"
   }
 }
