@@ -1,5 +1,5 @@
-import axios from "axios";
 import chalk from "chalk";
+import "dotenv/config";
 
 export const downloadInput = async (
  year: string,
@@ -12,24 +12,29 @@ export const downloadInput = async (
 
  const url = `https://adventofcode.com/${year}/day/${day}/input`;
 
- const res = await axios.get(url, {
+ const res = await fetch(url, {
   headers: {
    Cookie: `session=${sessionCookie}`,
    "User-Agent": "github.com/yuhckies/advent-of-code-26 - github@kie.ac",
   },
-  responseType: "text",
-  validateStatus: () => true,
  });
 
- return res.data as string;
+ if (!res.ok) {
+  throw new Error(`Input download failed: ${res.status}`);
+ }
+
+ if (res.headers.get("content-type")?.includes("text/html")) {
+  throw new Error("Invalid input response");
+ }
+
+ return res.text();
 };
 
 export const writeAnswer = (value: unknown, url: string) => {
- const full = url.replace("file://", "");
- const parts = full.split("/");
- const file = parts.pop()!;
- const sub = parts.pop()!;
- const folder = parts.pop()!;
+ const parts = decodeURIComponent(new URL(url).pathname).split("/");
+ const file = parts[parts.length - 1]!;
+ const sub = parts[parts.length - 2]!;
+ const folder = parts[parts.length - 3]!;
 
  const year = folder.replace("advent-of-code-", "20");
  const day = sub;
@@ -53,15 +58,18 @@ export const writeAnswer = (value: unknown, url: string) => {
 };
 
 export const readInput = async (url: string) => {
- let path = url.replace("file://", "");
- const parts = path.split("/");
- const day = parts[parts.length - 2];
- parts[parts.length - 1] = day + ".in";
- path = parts.join("/");
+ const scriptUrl = new URL(url);
+ const pathParts = scriptUrl.pathname.split("/");
+ const day = pathParts[pathParts.length - 2];
 
- if (path.startsWith("/")) path = path.slice(1);
+ if (!day) {
+  throw new Error("Missing day folder");
+ }
 
- return (await Bun.file(path).text()).trim().split(/\r?\n/);
+ const input = await Bun.file(new URL(`${day}.in`, scriptUrl)).text();
+ const normalised = input.replace(/\r\n/g, "\n").replace(/\n$/, "");
+
+ return normalised === "" ? [] : normalised.split("\n");
 };
 
 export const toNumbers = (a: string[]) => a.map(Number);

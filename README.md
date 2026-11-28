@@ -20,6 +20,8 @@ bun run newday 1
 
 `newday` runs through `doppler run`, which makes the configured secret available to the helper. If you prefer a local `.env` file, put `SESSION_COOKIE=...` there and use `bun run newday:local 1`.
 
+The GitHub workflow uses `SESSION_COOKIE` synced from Doppler to GitHub Actions. Make sure the Doppler GitHub integration is configured for this repository; the workflow passes that secret to the same `newday:local` command used for local `.env` runs. See [Doppler's GitHub Actions setup](https://docs.doppler.com/docs/github-actions).
+
 Run a solution directly:
 
 ```sh

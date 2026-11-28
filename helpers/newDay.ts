@@ -2,33 +2,33 @@
 
 import { mkdir, writeFile, stat } from "node:fs/promises";
 import { downloadInput } from "./functions";
-import "dotenv/config";
 
 const day = process.argv[2];
-if (!day) {
- console.log("usage: bun newday <day>");
+if (!day || !/^\d{1,2}$/.test(day) || Number(day) < 1 || Number(day) > 12) {
+ console.error("usage: bun newday <day 1-12>");
  process.exit(1);
 }
 
-const d = day.padStart(2, "0");
+const dayNumber = Number(day);
+const d = String(dayNumber).padStart(2, "0");
 const dir = `./${d}`;
 
 try {
  await stat(dir);
  console.log(`day ${d} already exists, skipping`);
  process.exit(0);
-} catch {}
+} catch (error) {
+ if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
+}
 
-await mkdir(dir, { recursive: true });
-
-const input = await downloadInput("2026", day);
-await writeFile(`${dir}/${d}.in`, input.trim());
+const input = await downloadInput("2026", String(dayNumber));
+await mkdir(dir);
+await writeFile(`${dir}/${d}.in`, input);
 
 const part1 = `// Advent of Code 2026, Day ${d}, Part 1: Name
-// https://adventofcode.com/2026/day/${+d}
+// https://adventofcode.com/2026/day/${dayNumber}
 
 import { readInput, writeAnswer } from "../helpers/functions"
-const s = {}
 
 for (const line of await readInput(import.meta.url)) {
 
@@ -38,10 +38,9 @@ writeAnswer(0, import.meta.url)
 `;
 
 const part2 = `// Advent of Code 2026, Day ${d}, Part 2: Name
-// https://adventofcode.com/2026/day/${+d}
+// https://adventofcode.com/2026/day/${dayNumber}
 
 import { readInput, writeAnswer } from "../helpers/functions"
-const s = {}
 
 for (const line of await readInput(import.meta.url)) {
 
