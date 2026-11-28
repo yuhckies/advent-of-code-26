@@ -8,7 +8,8 @@
     "dotenv": "^17.2.3"
   },
   "scripts": {
-    "newday": "bun helpers/newDay.ts",
+    "newday": "doppler run -- bun helpers/newDay.ts",
+    "newday:local": "bun helpers/newDay.ts",
     "logday": "bun helpers/logDay.ts",
     "typecheck": "tsc --noEmit"
   },
