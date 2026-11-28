@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "45 5 1-12 12 *"
   workflow_dispatch:
+    inputs:
+      day:
+        description: Day to create (defaults to today)
+        required: false
+        type: string
 
 permissions:
   contents: write
@@ -16,13 +21,28 @@ jobs:
 
       - uses: oven-sh/setup-bun@v1
 
-      - run: echo "SESSION_COOKIE=${{ secrets.SESSION_COOKIE }}" >> $GITHUB_ENV
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
 
-      - run: bun helpers/newDay.ts $(date +%-d)
+      - name: Create day
+        env:
+          SESSION_COOKIE: ${{ secrets.SESSION_COOKIE }}
+          DAY: ${{ github.event.inputs.day }}
+        run: |
+          day="${DAY:-$(date +%-d)}"
+          bun run newday:local "$day"
 
-      - run: |
-          git config user.name "kie.ac"
+      - name: Commit new day
+        env:
+          DAY: ${{ github.event.inputs.day }}
+        run: |
+          day="${DAY:-$(date +%-d)}"
+          git config user.name "kie.ac automation"
           git config user.email "automation@kie.ac"
           git add .
-          git commit -m "automation: create day $(date +%-d)"
+          if git diff --cached --quiet; then
+            echo "No new files to commit"
+            exit 0
+          fi
+          git commit -m "automated commit: create day $day"
           git push
