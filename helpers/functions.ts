@@ -3,11 +3,18 @@ import chalk from "chalk"
 require("dotenv").config()
 
 export const downloadInput = async (year: string, day: string): Promise<string> => {
+  const sessionCookie = process.env.SESSION_COOKIE
+  if (!sessionCookie) {
+    throw new Error(
+      "Missing SESSION_COOKIE"
+    )
+  }
+
   const url = `https://adventofcode.com/${year}/day/${day}/input`
 
   const res = await axios.get(url, {
     headers: {
-      Cookie: `session=${process.env.SESSION_COOKIE}`,
+      Cookie: `session=${sessionCookie}`,
       "User-Agent": "github.com/yuhckies/advent-of-code-26 - github@kie.ac"
     },
     responseType: "text",

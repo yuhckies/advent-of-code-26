@@ -5,17 +5,20 @@ My Advent of Code 2026 solutions, written in TypeScript and run with [Bun](https
 
 ## Getting started
 
-Install Bun and add your Advent of Code session cookie to `.env`:
+Install [Bun](https://bun.sh) and the [Doppler CLI](https://docs.doppler.com/docs/install-cli). Sign in and link this repo to your Doppler project/config:
 
-```env
-SESSION_COOKIE=your_session_cookie
+```sh
+doppler login
+doppler setup
 ```
 
-Create a day folder and download its input with:
+Add `SESSION_COOKIE` to that Doppler config. Create a day folder and download its input with:
 
 ```sh
 bun run newday 1
 ```
+
+`newday` runs through `doppler run`, which makes the configured secret available to the helper. If you prefer a local `.env` file, put `SESSION_COOKIE=...` there and use `bun run newday:local 1`.
 
 Run a solution directly:
 
