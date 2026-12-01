@@ -4,6 +4,9 @@
     "module": "es2022",
     "moduleResolution": "bundler",
     "types": ["bun-types"],
-    "strict": true
+    "strict": true,
+    "paths": {
+      "@aoc": ["./helpers/functions.ts"]
+    }
   }
 }
