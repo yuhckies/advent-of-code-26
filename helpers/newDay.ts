@@ -28,7 +28,7 @@ await writeFile(`${dir}/${d}.in`, input);
 const part1 = `// Advent of Code 2026, Day ${d}, Part 1: Name
 // https://adventofcode.com/2026/day/${dayNumber}
 
-import { readInput, writeAnswer } from "../helpers/functions"
+import { readInput, writeAnswer } from "@aoc"
 
 for (const line of await readInput(import.meta.url)) {
 
@@ -40,7 +40,7 @@ writeAnswer(0, import.meta.url)
 const part2 = `// Advent of Code 2026, Day ${d}, Part 2: Name
 // https://adventofcode.com/2026/day/${dayNumber}
 
-import { readInput, writeAnswer } from "../helpers/functions"
+import { readInput, writeAnswer } from "@aoc"
 
 for (const line of await readInput(import.meta.url)) {
 

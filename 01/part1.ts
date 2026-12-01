@@ -1,7 +1,7 @@
 // Advent of Code 2026, Day 01, Part 1: Dusty Shed
 // https://adventofcode.com/2026/day/1
 
-import { readInput, writeAnswer } from "../helpers/functions"
+import { readInput, writeAnswer } from "@aoc"
 
 const counts = new Map<number, number>()
 
