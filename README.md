@@ -1,4 +1,4 @@
-![TypeScript](https://shields.io/badge/TypeScript-3178C6?logo=TypeScript&logoColor=FFF&style=flat-square) ![Shield](https://img.shields.io/badge/2026-%E2%AD%90%20%2010-gray?logo=adventofcode&labelColor=8a2be2)
+![TypeScript](https://shields.io/badge/TypeScript-3178C6?logo=TypeScript&logoColor=FFF&style=flat-square) ![Shield](https://img.shields.io/badge/2026-%E2%AD%90%20%2012-gray?logo=adventofcode&labelColor=8a2be2)
 # Advent of Code 2026 🎄
 
 My Advent of Code 2026 solutions, written in TypeScript and run with [Bun](https://bun.sh). Each day gets its own folder with an input file and solution files.
@@ -22,7 +22,13 @@ bun run newday 1
 
 The GitHub workflow uses `SESSION_COOKIE` synced from Doppler to GitHub Actions. Make sure the Doppler GitHub integration is configured for this repository; the workflow passes that secret to the same `newday:local` command used for local `.env` runs. See [Doppler's GitHub Actions setup](https://docs.doppler.com/docs/github-actions).
 
-Run a solution directly:
+Run a solution by day and part:
+
+```sh
+bun run day 6 1
+```
+
+This runs `06/part1.ts`. You can also run a solution directly:
 
 ```sh
 bun 01/part1.ts
@@ -37,6 +43,7 @@ bun 01/part1.ts
 | [Day 03: Foggy Forest](https://adventofcode.com/2026/day/3) | [2026/03](https://github.com/yuhckies/advent-of-code-26/tree/main/03) | ⭐⭐ |
 | [Day 04: Perilous Pier](https://adventofcode.com/2026/day/4) | [2026/04](https://github.com/yuhckies/advent-of-code-26/tree/main/04) | ⭐⭐ |
 | [Day 05: Rhythmic Factory](https://adventofcode.com/2026/day/5) | [2026/05](https://github.com/yuhckies/advent-of-code-26/tree/main/05) | ⭐⭐ |
+| [Day 06: Obscured Airfield](https://adventofcode.com/2026/day/6) | [2026/06](https://github.com/yuhckies/advent-of-code-26/tree/main/06) | ⭐⭐ |
 
 ---
 
