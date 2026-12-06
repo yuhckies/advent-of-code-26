@@ -3,8 +3,7 @@ name: advent-of-code-day
 on:
   schedule:
     - cron: "45 5 1-12 12 *"
-    - cron: "15 7 1-12 12 *"
-    - cron: "15 10 1-12 12 *"
+    - cron: "17 6-23 1-12 12 *"
   workflow_dispatch:
     inputs:
       day:
@@ -37,14 +36,18 @@ jobs:
           SESSION_COOKIE: ${{ secrets.SESSION_COOKIE }}
           DAY: ${{ github.event.inputs.day }}
         run: |
-          day="${DAY:-$(date +%-d)}"
+          day="${DAY:-$(TZ=America/New_York date +%-d)}"
+          if [ "$day" -gt 12 ]; then
+            echo "Day $day is outside Advent of Code, skipping"
+            exit 0
+          fi
           bun run newday:local "$day"
 
       - name: Commit new day
         env:
           DAY: ${{ github.event.inputs.day }}
         run: |
-          day="${DAY:-$(date +%-d)}"
+          day="${DAY:-$(TZ=America/New_York date +%-d)}"
           git config user.name "kie.ac automation"
           git config user.email "automation@kie.ac"
           git add .
