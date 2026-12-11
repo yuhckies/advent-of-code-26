@@ -1,4 +1,4 @@
-![TypeScript](https://shields.io/badge/TypeScript-3178C6?logo=TypeScript&logoColor=FFF&style=flat-square) ![Shield](https://img.shields.io/badge/2026-%E2%AD%90%20%2020-gray?logo=adventofcode&labelColor=8a2be2)
+![TypeScript](https://shields.io/badge/TypeScript-3178C6?logo=TypeScript&logoColor=FFF&style=flat-square) ![Shield](https://img.shields.io/badge/2026-%E2%AD%90%20%2022-gray?logo=adventofcode&labelColor=8a2be2)
 # Advent of Code 2026 🎄
 
 My Advent of Code 2026 solutions, written in TypeScript and run with [Bun](https://bun.sh). Each day gets its own folder with an input file and solution files.
@@ -48,6 +48,7 @@ bun 01/part1.ts
 | [Day 08: Word Pass](https://adventofcode.com/2026/day/8) | [2026/08](https://github.com/yuhckies/advent-of-code-26/tree/main/08) | ⭐⭐ |
 | [Day 09: Peaceful Parlour](https://adventofcode.com/2026/day/9) | [2026/09](https://github.com/yuhckies/advent-of-code-26/tree/main/09) | ⭐⭐ |
 | [Day 10: Icy Expanse](https://adventofcode.com/2026/day/10) | [2026/10](https://github.com/yuhckies/advent-of-code-26/tree/main/10) | ⭐⭐ |
+| [Day 11: Sprawling Warehouse](https://adventofcode.com/2026/day/11) | [2026/11](https://github.com/yuhckies/advent-of-code-26/tree/main/11) | ⭐⭐ |
 
 ---
 
